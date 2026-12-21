@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>验证码输入</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Space Grotesk", "Noto Sans SC", sans-serif;
+      background: #f7f4ef;
+      color: #0b1320;
+    }
+    .panel {
+      padding: 24px;
+      max-width: 520px;
+      margin: 16px auto 0;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+    }
+    h1 {
+      font-size: 20px;
+      margin: 0 0 12px;
+    }
+    p {
+      margin: 0 0 16px;
+      color: #53606f;
+    }
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(11, 19, 32, 0.2);
+      font-size: 18px;
+      text-align: center;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    button {
+      flex: 1;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .primary {
+      background: #0b1320;
+      color: #fff;
+    }
+    .ghost {
+      background: #f0efe9;
+      color: #0b1320;
+    }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <h1>请输入验证码</h1>
+    <p>请查看上半部分税务网站中的验证码提示，输入后提交。</p>
+    <input id="captcha-input" type="text" placeholder="验证码" autocomplete="off" autofocus />
+    <div class="actions">
+      <button class="ghost" id="cancel-btn">取消</button>
+      <button class="primary" id="submit-btn">提交</button>
+    </div>
+  </div>
+
+  <script>
+    const input = document.getElementById('captcha-input');
+    const submitBtn = document.getElementById('submit-btn');
+    const cancelBtn = document.getElementById('cancel-btn');
+
+    submitBtn.addEventListener('click', () => {
+      const captcha = input.value.trim();
+      if (!captcha) return;
+      window.electronAPI.submitCaptcha(captcha);
+    });
+
+    cancelBtn.addEventListener('click', () => {
+      window.electronAPI.cancelCaptcha();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        submitBtn.click();
+      }
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        cancelBtn.click();
+      }
+    });
+  </script>
+</body>
+</html>
